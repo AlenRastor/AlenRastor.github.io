@@ -11,15 +11,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&family=Plus+Jakarta+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400&display=swap" rel="stylesheet">
   <style>
     :root {
       --void: #000000;
       --ink: #f4f4f8;
       --muted: #9c9cb0;
       --quiet: #6d6d80;
-      --lavender: #afa9ec;
-      --rule: rgba(175, 169, 236, 0.28);
+      --lavender: #c6c1f2;
+      --lavender-hover: #afa9ec;
+      --rule: rgba(175, 169, 236, 0.30);
     }
 
     *, *::before, *::after {
@@ -47,7 +48,7 @@
 
     .stage {
       width: 100%;
-      max-width: 980px;
+      max-width: 1080px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -57,7 +58,7 @@
     .emblem-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 1600 / 480;
+      aspect-ratio: 1760 / 480;
       background: var(--void);
       overflow: hidden;
     }
@@ -103,7 +104,7 @@
     }
 
     .copy {
-      margin-top: clamp(20px, 3.2vw, 34px);
+      margin-top: clamp(20px, 3vw, 34px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -113,18 +114,16 @@
     }
 
     .tagline {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
+      font-size: clamp(20px, 2.3vw, 28px);
       font-weight: 300;
-      font-size: clamp(24px, 2.9vw, 34px);
-      line-height: 1.32;
-      letter-spacing: 0.02em;
+      line-height: 1.38;
+      letter-spacing: 0.025em;
       color: var(--lavender);
     }
 
     .statement {
       margin-top: clamp(18px, 2.4vw, 26px);
-      font-size: clamp(16px, 1.8vw, 20px);
+      font-size: clamp(15px, 1.65vw, 19px);
       font-weight: 300;
       line-height: 1.5;
       color: var(--muted);
@@ -134,19 +133,18 @@
 
     .status {
       margin-top: 10px;
-      font-size: clamp(14px, 1.35vw, 16px);
+      font-size: clamp(13px, 1.3vw, 15px);
       font-weight: 300;
       color: var(--quiet);
       letter-spacing: 0.02em;
     }
 
     .contacts {
-      margin-top: clamp(28px, 3.8vw, 40px);
+      margin-top: clamp(30px, 3.8vw, 44px);
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      gap: 16px 38px;
+      gap: 16px;
     }
 
     .contact-link {
@@ -163,8 +161,8 @@
 
     .contact-link:hover,
     .contact-link:focus-visible {
-      color: var(--lavender);
-      border-bottom-color: var(--lavender);
+      color: var(--lavender-hover);
+      border-bottom-color: var(--lavender-hover);
       outline: none;
     }
 
@@ -195,9 +193,9 @@
     <div class="emblem-frame" id="emblemFrame">
       <img
         class="emblem-still"
-        src="banner.png?v=3"
+        src="banner.png?v=5"
         alt="ALEN — Cinematic AI Studio"
-        width="1600"
+        width="1760"
         height="480"
         decoding="async"
         fetchpriority="high"
@@ -205,8 +203,8 @@
       <video
         class="emblem-video"
         id="introVideo"
-        src="intro.mp4?v=3"
-        poster="banner.png?v=3"
+        src="intro.mp4?v=5"
+        poster="banner.png?v=5"
         muted
         playsinline
         autoplay
