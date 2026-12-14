@@ -6,20 +6,20 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>ALEN — Cinematic AI Studio</title>
-  <meta name="description" content="AI video production and motion design for brands. New website launching soon.">
-  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="description" content="AI is the medium. Direction is the craft. Cinematic commercials, brand films & visual storytelling.">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&family=Plus+Jakarta+Sans:wght@300;400&display=swap" rel="stylesheet">
   <style>
     :root {
       --void: #000000;
       --ink: #f4f4f8;
-      --muted: #9898ad;
-      --quiet: #69697c;
-      --lavender: #afa9e7;
-      --rule: rgba(175, 169, 231, 0.24);
+      --muted: #9c9cb0;
+      --quiet: #6d6d80;
+      --lavender: #afa9ec;
+      --rule: rgba(175, 169, 236, 0.28);
     }
 
     *, *::before, *::after {
@@ -103,26 +103,37 @@
     }
 
     .copy {
-      margin-top: clamp(20px, 3.6vw, 34px);
+      margin-top: clamp(18px, 3vw, 28px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
       opacity: 0;
       transform: translateY(6px);
       animation: settleIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
     }
 
+    .tagline {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(20px, 2.5vw, 26px);
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      color: var(--lavender);
+    }
+
     .statement {
-      font-size: clamp(14px, 1.8vw, 17px);
+      margin-top: clamp(16px, 2.4vw, 22px);
+      font-size: clamp(14px, 1.65vw, 16px);
       font-weight: 300;
       line-height: 1.55;
       color: var(--muted);
       letter-spacing: 0.01em;
-      max-width: 44ch;
+      max-width: 48ch;
     }
 
     .status {
+      margin-top: 8px;
       font-size: 13px;
       font-weight: 300;
       color: var(--quiet);
@@ -130,7 +141,7 @@
     }
 
     .contacts {
-      margin-top: clamp(22px, 3.2vw, 30px);
+      margin-top: clamp(26px, 3.6vw, 34px);
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -184,7 +195,7 @@
     <div class="emblem-frame" id="emblemFrame">
       <img
         class="emblem-still"
-        src="banner.png"
+        src="banner.png?v=3"
         alt="ALEN — Cinematic AI Studio"
         width="1600"
         height="480"
@@ -194,8 +205,8 @@
       <video
         class="emblem-video"
         id="introVideo"
-        src="intro.mp4"
-        poster="banner.png"
+        src="intro.mp4?v=3"
+        poster="banner.png?v=3"
         muted
         playsinline
         autoplay
@@ -205,12 +216,13 @@
     </div>
 
     <div class="copy">
-      <p class="statement">AI video production and motion design for brands.</p>
-      <p class="status">New website in production</p>
+      <p class="tagline">AI is the medium. Direction is the craft.</p>
+      <p class="statement">Cinematic commercials, brand films &amp; visual storytelling.</p>
+      <p class="status">New website in production.</p>
 
       <nav class="contacts" aria-label="Studio contacts">
         <a class="contact-link" href="mailto:studio@alencinema.com">studio@alencinema.com</a>
-        <a class="contact-link" href="https://t.me/alenrastor" target="_blank" rel="noopener noreferrer">Telegram (@alenrastor)</a>
+        <a class="contact-link" href="https://t.me/alenrastor" target="_blank" rel="noopener noreferrer">Direct Contact</a>
       </nav>
     </div>
   </main>
@@ -241,7 +253,6 @@
       video.addEventListener('ended', settle, { once: true });
       video.addEventListener('error', settle, { once: true });
 
-      // Fallback if autoplay is blocked (e.g., iOS Low Power Mode)
       setTimeout(function () {
         if (!started || video.paused) settle();
       }, 900);
