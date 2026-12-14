@@ -42,13 +42,13 @@
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: clamp(24px, 5vw, 64px);
+      padding: clamp(20px, 4vw, 56px);
       overflow-x: hidden;
     }
 
     .stage {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1260px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -78,7 +78,7 @@
     }
 
     .copy {
-      margin-top: clamp(20px, 3vw, 34px);
+      margin-top: clamp(14px, 2.2vw, 26px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -91,14 +91,14 @@
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
       font-weight: 300;
-      font-size: clamp(24px, 2.8vw, 34px);
+      font-size: clamp(24px, 2.8vw, 36px);
       line-height: 1.32;
       letter-spacing: 0.02em;
       color: var(--lavender);
     }
 
     .statement {
-      margin-top: clamp(18px, 2.4vw, 26px);
+      margin-top: clamp(16px, 2.2vw, 24px);
       font-size: clamp(15px, 1.65vw, 19px);
       font-weight: 300;
       line-height: 1.5;
@@ -116,11 +116,18 @@
     }
 
     .contacts {
-      margin-top: clamp(30px, 3.8vw, 44px);
+      margin-top: clamp(28px, 3.6vw, 42px);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
+    }
+
+    .email-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .contact-link {
@@ -133,6 +140,7 @@
       padding: 6px 2px;
       border-bottom: 1px solid var(--rule);
       transition: color 220ms ease, border-color 220ms ease;
+      cursor: pointer;
     }
 
     .contact-link:hover,
@@ -140,6 +148,36 @@
       color: var(--lavender-hover);
       border-bottom-color: var(--lavender-hover);
       outline: none;
+    }
+
+    .copied-hint {
+      position: absolute;
+      left: calc(100% + 12px);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--lavender);
+      opacity: 0;
+      transform: translateX(-4px);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .copied-hint.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (max-width: 520px) {
+      .copied-hint {
+        left: 50%;
+        top: -20px;
+        transform: translate(-50%, 4px);
+      }
+      .copied-hint.is-visible {
+        transform: translate(-50%, 0);
+      }
     }
 
     @keyframes emblemReveal {
@@ -185,10 +223,33 @@
       <p class="status">New website in production.</p>
 
       <nav class="contacts" aria-label="Studio contacts">
-        <a class="contact-link" href="mailto:studio@alencinema.com">studio@alencinema.com</a>
+        <span class="email-wrap">
+          <a class="contact-link" id="emailLink" href="mailto:studio@alencinema.com">studio@alencinema.com</a>
+          <span class="copied-hint" id="copiedHint" role="status" aria-live="polite">Copied</span>
+        </span>
         <a class="contact-link" href="https://t.me/alenrastor" target="_blank" rel="noopener noreferrer">Direct Contact</a>
       </nav>
     </div>
   </main>
+
+  <script>
+    (function () {
+      var link = document.getElementById('emailLink');
+      var hint = document.getElementById('copiedHint');
+      if (!link || !hint) return;
+      var timer;
+      link.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('studio@alencinema.com').then(function () {
+            hint.classList.add('is-visible');
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              hint.classList.remove('is-visible');
+            }, 2000);
+          }).catch(function () {});
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
