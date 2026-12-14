@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>ALEN — Cinematic AI Studio</title>
+  <meta name="description" content="AI video production and motion design for brands. New website launching soon.">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --void: #000000;
+      --ink: #f4f4f8;
+      --muted: #9898ad;
+      --quiet: #69697c;
+      --lavender: #afa9e7;
+      --rule: rgba(175, 169, 231, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--void);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(24px, 5vw, 64px);
+      overflow-x: hidden;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .emblem-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1600 / 480;
+      background: var(--void);
+      overflow: hidden;
+    }
+
+    .emblem-frame img,
+    .emblem-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: screen;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .emblem-still {
+      opacity: 1;
+      transition: opacity 420ms ease;
+    }
+
+    .emblem-video {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease;
+    }
+
+    .emblem-frame.is-playing .emblem-video {
+      opacity: 1;
+    }
+
+    .emblem-frame.is-playing .emblem-still {
+      opacity: 0;
+    }
+
+    .emblem-frame.is-settled .emblem-still {
+      opacity: 1;
+    }
+
+    .emblem-frame.is-settled .emblem-video {
+      opacity: 0;
+    }
+
+    .copy {
+      margin-top: clamp(20px, 3.6vw, 34px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: settleIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+    }
+
+    .statement {
+      font-size: clamp(14px, 1.8vw, 17px);
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      max-width: 44ch;
+    }
+
+    .status {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--quiet);
+      letter-spacing: 0.02em;
+    }
+
+    .contacts {
+      margin-top: clamp(22px, 3.2vw, 30px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px 28px;
+    }
+
+    .contact-link {
+      position: relative;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      padding: 6px 2px;
+      border-bottom: 1px solid var(--rule);
+      transition: color 220ms ease, border-color 220ms ease;
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible {
+      color: var(--lavender);
+      border-bottom-color: var(--lavender);
+      outline: none;
+    }
+
+    @keyframes settleIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .emblem-video {
+        display: none;
+      }
+      .emblem-still {
+        opacity: 1 !important;
+      }
+      .copy {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="emblem-frame" id="emblemFrame">
+      <img
+        class="emblem-still"
+        src="banner.png"
+        alt="ALEN — Cinematic AI Studio"
+        width="1600"
+        height="480"
+        decoding="async"
+        fetchpriority="high"
+      >
+      <video
+        class="emblem-video"
+        id="introVideo"
+        src="intro.mp4"
+        poster="banner.png"
+        muted
+        playsinline
+        autoplay
+        preload="auto"
+        aria-hidden="true"
+      ></video>
+    </div>
+
+    <div class="copy">
+      <p class="statement">AI video production and motion design for brands.</p>
+      <p class="status">New website in production</p>
+
+      <nav class="contacts" aria-label="Studio contacts">
+        <a class="contact-link" href="mailto:studio@alenrastor.com">studio@alenrastor.com</a>
+        <a class="contact-link" href="https://t.me/alenrastor" target="_blank" rel="noopener noreferrer">Telegram (@alenrastor)</a>
+      </nav>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var frame = document.getElementById('emblemFrame');
+      var video = document.getElementById('introVideo');
+      if (!frame || !video) return;
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        frame.classList.add('is-settled');
+        return;
+      }
+
+      var started = false;
+      var settle = function () {
+        frame.classList.remove('is-playing');
+        frame.classList.add('is-settled');
+      };
+
+      video.addEventListener('playing', function () {
+        if (started) return;
+        started = true;
+        frame.classList.add('is-playing');
+      }, { once: true });
+
+      video.addEventListener('ended', settle, { once: true });
+      video.addEventListener('error', settle, { once: true });
+
+      // Fallback if autoplay is blocked (e.g., iOS Low Power Mode)
+      setTimeout(function () {
+        if (!started || video.paused) settle();
+      }, 900);
+    })();
+  </script>
+</body>
+</html>
