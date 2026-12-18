@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
-  <title>ALEN</title>
-  <meta name="description" content="AI is the medium. Direction is the craft. Cinematic commercials, brand films & visual storytelling.">
+  <title>ALEN — Cinematic Visual Studio</title>
+  <meta name="description" content="Cinema is the language. Direction is the craft. Commercials, brand films & motion design.">
+  <meta name="mailru-verification" content="e2f4c300ee2548b6">
+  <link rel="preload" as="image" href="banner_v30_visual.webp?v=30" type="image/webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,7 +118,12 @@
       overflow: hidden;
       opacity: 0;
       transform: scale(0.988);
-      animation: emblemReveal 1000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1), transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .emblem-frame.is-loaded {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .emblem-canvas {
@@ -138,7 +145,12 @@
       align-items: center;
       opacity: 0;
       transform: translateY(6px);
-      animation: settleIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 240ms forwards;
+      transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1) 140ms, transform 750ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+    }
+
+    .copy.is-loaded {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .tagline {
@@ -262,7 +274,11 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       opacity: 0;
-      animation: settleIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 360ms forwards;
+      transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1) 260ms;
+    }
+
+    .footer-status.is-loaded {
+      opacity: 1;
     }
 
     .mob-br {
@@ -328,13 +344,13 @@
   <div class="film-grain" aria-hidden="true"></div>
 
   <main class="stage">
-    <div class="emblem-frame" role="img" aria-label="ALEN — Cinematic AI Studio">
+    <div class="emblem-frame" id="emblemFrame" role="img" aria-label="ALEN — Cinematic Visual Studio">
       <canvas id="emblemCanvas" class="emblem-canvas" width="2200" height="600"></canvas>
     </div>
 
-    <div class="copy">
-      <p class="tagline">AI is the medium.<br class="mob-br"> Direction is the craft.</p>
-      <p class="statement">Cinematic commercials, brand films &amp; visual storytelling.</p>
+    <div class="copy" id="copyBlock">
+      <p class="tagline">Cinema is the language.<br class="mob-br"> Direction is the craft.</p>
+      <p class="statement">Commercials, brand films &amp; motion design.</p>
 
       <nav class="contacts" aria-label="Studio contacts">
         <span class="email-wrap">
@@ -347,18 +363,31 @@
     </div>
   </main>
 
-  <footer class="footer-status">New website in production</footer>
+  <footer class="footer-status" id="footerStatus">Available for new projects</footer>
 
   <script>
     (function () {
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 1. Load 100% original transparent banner_v29_centered.png (EXACT ALEN letters, 0-diff!)
+      // 1. Load fast WebP banner_v30_visual.webp (95KB) FIRST with high priority; reveal emblem & copy together (never an empty gap!)
+      var embFrame = document.getElementById('emblemFrame');
+      var copyBlock = document.getElementById('copyBlock');
+      var footerStatus = document.getElementById('footerStatus');
       var embCanvas = document.getElementById('emblemCanvas');
       var embCtx = embCanvas ? embCanvas.getContext('2d') : null;
       var bannerImg = new Image();
-      bannerImg.src = 'banner_v29_centered.png?v=16';
+      if ('fetchPriority' in bannerImg) bannerImg.fetchPriority = 'high';
+      bannerImg.decoding = 'async';
+      bannerImg.src = 'banner_v30_visual.webp?v=30';
       var bannerReady = false;
+      var silkStarted = false;
+
+      // Fallback reveal if image takes unusually long (>2.2s)
+      var fallbackReveal = setTimeout(function () {
+        if (embFrame) embFrame.classList.add('is-loaded');
+        if (copyBlock) copyBlock.classList.add('is-loaded');
+        if (footerStatus) footerStatus.classList.add('is-loaded');
+      }, 2200);
 
       // Pre-build masks of ALEN + OWL:
       // 1) alenMaskCanvas: full silhouette of ALEN + OWL
@@ -373,7 +402,21 @@
       bevelEdgeCanvas.height = 600;
       var bevelEdgeCtx = bevelEdgeCanvas.getContext('2d');
 
+      function startSilkVideo() {
+        if (silkStarted || prefersReduced || !silkCanvas) return;
+        silkStarted = true;
+        silkVid = document.createElement('video');
+        silkVid.src = 'bg-silk.mp4';
+        silkVid.muted = true;
+        silkVid.loop = true;
+        silkVid.playsInline = true;
+        silkVid.preload = 'auto';
+        silkVid.playbackRate = 0.72;
+        silkVid.play().catch(function () {});
+      }
+
       bannerImg.onload = function () {
+        clearTimeout(fallbackReveal);
         bannerReady = true;
         alenMaskCtx.clearRect(0, 0, 2200, 600);
         // Copy exact ALEN letters + Owl body (exclude bottom lavender subtitle & lines below y=442)
@@ -388,7 +431,6 @@
           var a = src[i + 3];
           if (a < 20) continue;
           var lum = 0.299 * src[i] + 0.587 * src[i + 1] + 0.114 * src[i + 2];
-          // Only bright chrome rims & bevel ridges catch the diamond sparkle (like OUTRO!)
           var ridge = Math.max(0, Math.min(1, (lum - 165) / 85));
           var strength = ridge * ridge;
           if (strength > 0.02) {
@@ -400,7 +442,14 @@
         }
         bevelEdgeCtx.clearRect(0, 0, 2200, 600);
         bevelEdgeCtx.putImageData(outData, 340, 85);
-        drawEmblem(performance.now());
+        t0 = performance.now();
+        drawEmblem(t0);
+        // Reveal emblem, copy & footer together synchronously!
+        if (embFrame) embFrame.classList.add('is-loaded');
+        if (copyBlock) copyBlock.classList.add('is-loaded');
+        if (footerStatus) footerStatus.classList.add('is-loaded');
+        // Start downloading background silk video ONLY AFTER the brand banner is rendered!
+        startSilkVideo();
       };
 
       // Buffers for slow, stately OUTRO-style metallic light sweep (ZERO black shutter, ZERO fog!)
@@ -530,21 +579,12 @@
         embCtx.restore();
       }
 
-      // 2. Detached black silk video -> #silkCanvas (0 <video> in DOM -> zero Opera button!)
+      // 2. Detached black silk video -> #silkCanvas (starts AFTER brand banner is painted so logo ALWAYS loads first!)
       var silkCanvas = document.getElementById('silkCanvas');
       var silkCtx = silkCanvas ? silkCanvas.getContext('2d') : null;
       var silkVid = null;
 
       if (!prefersReduced) {
-        silkVid = document.createElement('video');
-        silkVid.src = 'bg-silk.mp4';
-        silkVid.muted = true;
-        silkVid.loop = true;
-        silkVid.playsInline = true;
-        silkVid.preload = 'auto';
-        silkVid.playbackRate = 0.72;
-        silkVid.play().catch(function () {});
-
         function resizeSilk() {
           if (!silkCanvas) return;
           var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
