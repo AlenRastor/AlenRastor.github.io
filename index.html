@@ -8,7 +8,7 @@
   <title>ALEN — Cinematic Visual Studio</title>
   <meta name="description" content="Cinema is the language. Direction is the craft. Commercials, brand films & motion design.">
   <meta name="mailru-verification" content="e2f4c300ee2548b6">
-  <link rel="preload" as="image" href="banner_v30_visual.webp?v=30" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="banner_v30_visual.webp?v=32" type="image/webp" fetchpriority="high">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -378,7 +378,7 @@
       var bannerImg = new Image();
       if ('fetchPriority' in bannerImg) bannerImg.fetchPriority = 'high';
       bannerImg.decoding = 'async';
-      bannerImg.src = 'banner_v30_visual.webp?v=30';
+      bannerImg.src = 'banner_v30_visual.webp?v=32';
       var bannerReady = false;
       var silkStarted = false;
 
@@ -503,10 +503,10 @@
         }
 
         // C1-continuous Catmull-Rom spline across A -> L -> E -> N -> Owl (head/eyes -> wings/chest -> talons)
-        // Zero jumps in position, velocity, or radius at any point along the path!
+        // Starts tightly on A's lower-left leg -> A apex so light NEVER spills inside A's hollow center!
         var pts = [
-          [290, 230],   // entry left of A
-          [485, 155],   // A apex
+          [350, 325],   // A lower-left foot
+          [482, 132],   // A apex
           [820, 295],   // L lower corner
           [1130, 175],  // E upper/mid
           [1445, 240],  // N diagonal
@@ -527,12 +527,13 @@
         var cx = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
         var cy = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
 
-        // Smooth continuous radius widening on Owl (no step jump!)
+        // Smooth continuous radius widening on Owl (tight on A so zero bleed into A's inner triangle!)
         var owlBlend = Math.max(0, Math.min(1, (u - 0.62) / 0.22));
         owlBlend = owlBlend * owlBlend * (3 - 2 * owlBlend);
-        var spotR = 165 + 28 * owlBlend;
-        var coreR = 95 + 16 * owlBlend;
-        var env = Math.min(1.0, Math.sin(Math.PI * u) * 3.0);
+        var spotR = 148 + 42 * owlBlend;
+        var coreR = 82 + 28 * owlBlend;
+        // Gentle entry ramp on A so it enters softly instead of flaring out
+        var env = Math.min(1.0, Math.pow(Math.sin(Math.PI * u), 0.85) * 1.85);
 
         // 1) Localized 3D studio spot reflection inside the lit letter / owl area (radial, NOT flat vertical bar!)
         gleamCtx.clearRect(0, 0, W, H);
@@ -568,13 +569,13 @@
         embCtx.drawImage(gleamCanvas, 0, 0);
         embCtx.restore();
 
-        // Crisp OUTRO-style diamond glint on the exact touched vertex / serif / owl eye (max 5.5px, zero cloudy fog!)
+        // Crisp OUTRO-style diamond glint hugging the metal ridge tightly (2.6px max — ZERO bleed into A's inner space!)
         embCtx.save();
         embCtx.globalCompositeOperation = 'lighter';
-        embCtx.globalAlpha = 0.95 * env;
+        embCtx.globalAlpha = 0.85 * env;
         embCtx.drawImage(coreCanvas, 0, 0);
-        embCtx.filter = 'blur(5.5px)';
-        embCtx.globalAlpha = 1.00 * env;
+        embCtx.filter = 'blur(2.6px)';
+        embCtx.globalAlpha = 0.72 * env;
         embCtx.drawImage(coreCanvas, 0, 0);
         embCtx.restore();
       }
