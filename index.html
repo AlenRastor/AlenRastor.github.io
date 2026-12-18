@@ -21,6 +21,7 @@
       --lavender: #afa9ec;
       --lavender-hover: #d8d4ff;
       --rule: rgba(255, 255, 255, 0.22);
+      --silk-opacity: 0.50;
     }
 
     *, *::before, *::after {
@@ -49,7 +50,50 @@
       overflow-x: hidden;
     }
 
+    /* 1. Живой бесшовный фон чёрного шёлка через Canvas (0 тегов <video> в DOM -> никаких кнопок Opera!) */
+    .silk-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #000000 url("bg-silk-poster.jpg") center / cover no-repeat;
+    }
+
+    .silk-bg canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      transform: scale(1.04);
+      opacity: var(--silk-opacity);
+      filter: brightness(1.0) contrast(1.14) saturate(0.88);
+    }
+
+    .silk-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 72% 62% at 50% 48%, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.46) 68%, rgba(0, 0, 0, 0.86) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.06) 35%, rgba(0, 0, 0, 0.10) 72%, rgba(0, 0, 0, 0.58) 100%);
+    }
+
+    /* 2. Деликатное плёночное зерно */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+      mix-blend-mode: screen;
+    }
+
     .stage {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 1280px;
       display: flex;
@@ -58,26 +102,26 @@
       text-align: center;
     }
 
+    /* 3. 100% родной прозрачный banner_v29_centered.png + чистый свет строго по пикселям A L E N (ноль грязных теней!) */
     .emblem-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 1760 / 480;
-      background: var(--void);
+      aspect-ratio: 2200 / 600;
+      background: transparent;
       overflow: hidden;
       opacity: 0;
-      transform: scale(0.985);
-      animation: emblemReveal 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: scale(0.988);
+      animation: emblemReveal 1000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .emblem-frame img {
+    .emblem-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
       display: block;
+      pointer-events: none;
       user-select: none;
-      -webkit-user-drag: none;
     }
 
     .copy {
@@ -89,7 +133,7 @@
       align-items: center;
       opacity: 0;
       transform: translateY(6px);
-      animation: settleIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+      animation: settleIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 240ms forwards;
     }
 
     .tagline {
@@ -115,6 +159,7 @@
       color: #e2e2ec;
       letter-spacing: 0.04em;
       max-width: 60ch;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
     }
 
     .contacts {
@@ -138,13 +183,16 @@
       font-weight: 400;
       letter-spacing: 0.06em;
       line-height: 1;
-      transition: color 220ms ease;
+      transition: color 280ms ease, text-shadow 280ms ease, transform 280ms ease;
       cursor: pointer;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
     }
 
     .email-link:hover,
     .email-link:focus-visible {
       color: #ffffff;
+      text-shadow: 0 0 20px rgba(175, 169, 236, 0.45);
+      transform: translateY(-1px);
       outline: none;
     }
 
@@ -164,12 +212,15 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       line-height: 1;
-      transition: color 220ms ease;
+      transition: color 280ms ease, text-shadow 280ms ease, transform 280ms ease;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
     }
 
     .direct-link:hover,
     .direct-link:focus-visible {
       color: var(--lavender-hover);
+      text-shadow: 0 0 22px rgba(175, 169, 236, 0.55);
+      transform: translateY(-1px);
       outline: none;
     }
 
@@ -195,6 +246,7 @@
 
     .footer-status {
       position: absolute;
+      z-index: 1;
       bottom: clamp(22px, 4.2vh, 42px);
       left: 20px;
       right: 20px;
@@ -205,7 +257,7 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       opacity: 0;
-      animation: settleIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
+      animation: settleIn 900ms cubic-bezier(0.22, 1, 0.36, 1) 360ms forwards;
     }
 
     .mob-br {
@@ -251,6 +303,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .silk-bg canvas {
+        display: none;
+      }
       .emblem-frame,
       .copy,
       .footer-status {
@@ -262,16 +317,14 @@
   </style>
 </head>
 <body>
+  <div class="silk-bg" aria-hidden="true">
+    <canvas id="silkCanvas"></canvas>
+  </div>
+  <div class="film-grain" aria-hidden="true"></div>
+
   <main class="stage">
-    <div class="emblem-frame">
-      <img
-        src="banner_v28.png?v=28"
-        alt="ALEN — Cinematic AI Studio"
-        width="1760"
-        height="480"
-        decoding="async"
-        fetchpriority="high"
-      >
+    <div class="emblem-frame" role="img" aria-label="ALEN — Cinematic AI Studio">
+      <canvas id="emblemCanvas" class="emblem-canvas" width="2200" height="600"></canvas>
     </div>
 
     <div class="copy">
@@ -293,6 +346,219 @@
 
   <script>
     (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Load 100% original transparent banner_v29_centered.png (EXACT ALEN letters, 0-diff!)
+      var embCanvas = document.getElementById('emblemCanvas');
+      var embCtx = embCanvas ? embCanvas.getContext('2d') : null;
+      var bannerImg = new Image();
+      bannerImg.src = 'banner_v29_centered.png?v=16';
+      var bannerReady = false;
+
+      // Pre-build masks of ALEN + OWL:
+      // 1) alenMaskCanvas: full silhouette of ALEN + OWL
+      // 2) bevelEdgeCanvas: extracted 3D bevel ridge & corner highlights (Sobel + bright rim) — matches OUTRO CINEMA.mov!
+      var alenMaskCanvas = document.createElement('canvas');
+      alenMaskCanvas.width = 2200;
+      alenMaskCanvas.height = 600;
+      var alenMaskCtx = alenMaskCanvas.getContext('2d');
+
+      var bevelEdgeCanvas = document.createElement('canvas');
+      bevelEdgeCanvas.width = 2200;
+      bevelEdgeCanvas.height = 600;
+      var bevelEdgeCtx = bevelEdgeCanvas.getContext('2d');
+
+      bannerImg.onload = function () {
+        bannerReady = true;
+        alenMaskCtx.clearRect(0, 0, 2200, 600);
+        // Copy exact ALEN letters + Owl body (exclude bottom lavender subtitle & lines below y=442)
+        alenMaskCtx.drawImage(bannerImg, 340, 85, 1540, 357, 340, 85, 1540, 357);
+
+        // Extract high-contrast chrome ridge pixels (bevel edges & owl feather rims) once on load
+        var imgData = alenMaskCtx.getImageData(340, 85, 1540, 357);
+        var src = imgData.data;
+        var outData = bevelEdgeCtx.createImageData(1540, 357);
+        var dst = outData.data;
+        for (var i = 0; i < src.length; i += 4) {
+          var a = src[i + 3];
+          if (a < 20) continue;
+          var lum = 0.299 * src[i] + 0.587 * src[i + 1] + 0.114 * src[i + 2];
+          // Only bright chrome rims & bevel ridges catch the diamond sparkle (like OUTRO!)
+          var ridge = Math.max(0, Math.min(1, (lum - 165) / 85));
+          var strength = ridge * ridge;
+          if (strength > 0.02) {
+            dst[i] = 255;
+            dst[i + 1] = 255;
+            dst[i + 2] = 255;
+            dst[i + 3] = Math.round(a * strength);
+          }
+        }
+        bevelEdgeCtx.clearRect(0, 0, 2200, 600);
+        bevelEdgeCtx.putImageData(outData, 340, 85);
+        drawEmblem(performance.now());
+      };
+
+      // Buffers for slow, stately OUTRO-style metallic light sweep (ZERO black shutter, ZERO fog!)
+      var gleamCanvas = document.createElement('canvas');
+      gleamCanvas.width = 2200;
+      gleamCanvas.height = 600;
+      var gleamCtx = gleamCanvas.getContext('2d');
+
+      var coreCanvas = document.createElement('canvas');
+      coreCanvas.width = 2200;
+      coreCanvas.height = 600;
+      var coreCtx = coreCanvas.getContext('2d');
+
+      // Exact OUTRO-matched stately pacing: 8.2s steady glide (~1.15s per letter + 1.5s owl, ~0.65s dwell per stroke), 7.8s calm -> 16.0s cycle
+      var CYCLE_MS = 16000;
+      var SWEEP_MS = 8200;
+      var START_OFFSET_MS = 900;
+      var t0 = performance.now();
+      var params = new URLSearchParams(window.location.search);
+      var forcedPhase = params.has('phase') ? parseFloat(params.get('phase')) : null;
+
+      // Nearly constant stately velocity (gentle 8% ease only at very entry/exit — NO frantic mid-word rush!)
+      function statelyLinear(x) {
+        var smooth = x * x * (3 - 2 * x);
+        return x * 0.84 + smooth * 0.16;
+      }
+
+      function drawEmblem(now) {
+        if (!embCtx || !bannerReady) return;
+        var W = 2200, H = 600;
+        embCtx.clearRect(0, 0, W, H);
+
+        // Base: 100% UNTOUCHED, FULL-BRIGHTNESS original banner_v29_centered.png (crisp bevel chrome, 0% dimming!)
+        embCtx.save();
+        embCtx.globalCompositeOperation = 'source-over';
+        embCtx.drawImage(bannerImg, 0, 0, W, H);
+        embCtx.restore();
+
+        if (prefersReduced && forcedPhase === null) return;
+
+        var u;
+        if (forcedPhase !== null && !isNaN(forcedPhase)) {
+          if (forcedPhase < 0 || forcedPhase > 1) return;
+          u = forcedPhase;
+        } else {
+          var elapsed = now - t0 - START_OFFSET_MS;
+          if (elapsed < 0) return;
+          var phase = elapsed % CYCLE_MS;
+          if (phase > SWEEP_MS) return;
+          u = phase / SWEEP_MS;
+        }
+
+        // Organic OUTRO-style POINT LIGHT (NOT a flat 2D vertical scanner!)
+        // Glides smoothly across vertices of A -> L -> E -> N, then sweeps down across the ENTIRE Owl (ears/eyes -> chest/wing -> talons)!
+        var p = statelyLinear(u);
+        var cx, cy, spotR, coreR;
+        if (u <= 0.72) {
+          // Letters A (483) -> L (823) -> E (1130) -> N (1445)
+          var lu = p / statelyLinear(0.72);
+          cx = 340 + lu * (1555 - 340);
+          var wave = Math.sin(lu * Math.PI * 3.8 - 0.9);
+          cy = 235 - wave * 92;
+          spotR = 165;
+          coreR = 95;
+        } else {
+          // Full Owl sweep (u = 0.72 .. 1.00): enters top-left of Owl head/ears -> sweeps diagonally through eyes, chest, wings down to talons!
+          var ou = (u - 0.72) / 0.28;
+          var op = ou * ou * (3 - 2 * ou);
+          cx = 1620 + op * 165;   // 1620 -> 1785 across owl width
+          cy = 135 + op * 275;    // 135 (ears/eyes) -> 410 (wings/talons) across full owl height!
+          spotR = 195;
+          coreR = 115;
+        }
+        var env = Math.min(1.0, Math.sin(Math.PI * u) * 3.2);
+
+        // 1) Localized 3D studio spot reflection inside the lit letter / owl area (radial, NOT flat vertical bar!)
+        gleamCtx.clearRect(0, 0, W, H);
+        gleamCtx.globalCompositeOperation = 'source-over';
+        gleamCtx.drawImage(alenMaskCanvas, 0, 0);
+        gleamCtx.globalCompositeOperation = 'source-in';
+
+        var g = gleamCtx.createRadialGradient(cx, cy, 8, cx, cy, spotR);
+        g.addColorStop(0.00, 'rgba(255, 255, 255, ' + (1.00 * env).toFixed(3) + ')');
+        g.addColorStop(0.38, 'rgba(255, 255, 255, ' + (0.72 * env).toFixed(3) + ')');
+        g.addColorStop(0.72, 'rgba(225, 222, 255, ' + (0.22 * env).toFixed(3) + ')');
+        g.addColorStop(1.00, 'rgba(255, 255, 255, 0)');
+        gleamCtx.fillStyle = g;
+        gleamCtx.fillRect(340, 85, 1540, 357);
+
+        // 2) Concentrated jewel-like vertex sparkle strictly on 3D bevel ridges & owl eyes/crest/wings (tight 5.5px — ZERO fog!)
+        coreCtx.clearRect(0, 0, W, H);
+        coreCtx.globalCompositeOperation = 'source-over';
+        coreCtx.drawImage(bevelEdgeCanvas, 0, 0);
+        coreCtx.globalCompositeOperation = 'source-in';
+
+        var cg = coreCtx.createRadialGradient(cx, cy, 4, cx, cy, coreR);
+        cg.addColorStop(0.00, 'rgba(255, 255, 255, ' + (1.00 * env).toFixed(3) + ')');
+        cg.addColorStop(0.42, 'rgba(255, 255, 255, ' + (0.80 * env).toFixed(3) + ')');
+        cg.addColorStop(1.00, 'rgba(255, 255, 255, 0)');
+        coreCtx.fillStyle = cg;
+        coreCtx.fillRect(340, 85, 1540, 357);
+
+        // Composite localized radial light inside metal body
+        embCtx.save();
+        embCtx.globalCompositeOperation = 'source-atop';
+        embCtx.globalAlpha = 0.92 * env;
+        embCtx.drawImage(gleamCanvas, 0, 0);
+        embCtx.restore();
+
+        // Crisp OUTRO-style diamond glint on the exact touched vertex / serif / owl eye (max 5.5px, zero cloudy fog!)
+        embCtx.save();
+        embCtx.globalCompositeOperation = 'lighter';
+        embCtx.globalAlpha = 0.95 * env;
+        embCtx.drawImage(coreCanvas, 0, 0);
+        embCtx.filter = 'blur(5.5px)';
+        embCtx.globalAlpha = 1.00 * env;
+        embCtx.drawImage(coreCanvas, 0, 0);
+        embCtx.restore();
+      }
+
+      // 2. Detached black silk video -> #silkCanvas (0 <video> in DOM -> zero Opera button!)
+      var silkCanvas = document.getElementById('silkCanvas');
+      var silkCtx = silkCanvas ? silkCanvas.getContext('2d') : null;
+      var silkVid = null;
+
+      if (!prefersReduced) {
+        silkVid = document.createElement('video');
+        silkVid.src = 'bg-silk.mp4';
+        silkVid.muted = true;
+        silkVid.loop = true;
+        silkVid.playsInline = true;
+        silkVid.preload = 'auto';
+        silkVid.playbackRate = 0.72;
+        silkVid.play().catch(function () {});
+
+        function resizeSilk() {
+          if (!silkCanvas) return;
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          silkCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+          silkCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+        }
+        resizeSilk();
+        window.addEventListener('resize', resizeSilk);
+      }
+
+      function drawCover(ctx, vid, cw, ch) {
+        var vw = vid.videoWidth, vh = vid.videoHeight;
+        if (!vw || !vh) return;
+        var scale = Math.max(cw / vw, ch / vh);
+        var dw = vw * scale, dh = vh * scale;
+        ctx.drawImage(vid, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      }
+
+      function tick(now) {
+        if (silkCtx && silkVid && silkVid.readyState >= 2) {
+          drawCover(silkCtx, silkVid, silkCanvas.width, silkCanvas.height);
+        }
+        drawEmblem(now);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // Copy email hint
       var link = document.getElementById('emailLink');
       var hint = document.getElementById('copiedHint');
       if (!link || !hint) return;
