@@ -19,7 +19,7 @@
       --void: #000000;
       --ink: #f4f4f8;
       --muted: #dedee8;
-      --status: #9e9eae;
+      --status: #b8b8ca;
       --lavender: #afa9ec;
       --lavender-hover: #d8d4ff;
       --rule: rgba(255, 255, 255, 0.22);
@@ -39,6 +39,7 @@
       font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
     }
 
     body {
@@ -48,7 +49,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(20px, 3vw, 40px) clamp(20px, 4vw, 56px) clamp(72px, 9vh, 92px);
+      padding: clamp(20px, 3vw, 40px) clamp(20px, 4vw, 56px) clamp(88px, 11vh, 108px);
       overflow-x: hidden;
     }
 
@@ -264,7 +265,7 @@
     .footer-status {
       position: absolute;
       z-index: 1;
-      bottom: clamp(22px, 4.2vh, 42px);
+      bottom: clamp(38px, 6vh, 58px);
       left: 20px;
       right: 20px;
       text-align: center;
@@ -287,7 +288,7 @@
 
     @media (max-width: 520px) {
       .emblem-frame {
-        width: 114%;
+        width: 112%;
       }
       .copy {
         margin-top: 4px;
